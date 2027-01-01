@@ -42,6 +42,7 @@
     renderStatus();
     clearErrors();
     resetNote();
+    if (demoPanel && !demoPanel.hidden) renderSummary();
   }
 
   /* ---------------- dates and opening hours ---------------- */
@@ -182,17 +183,13 @@
       name: "اكتب اسمك الأول (حرفين على الأقل).",
       service: "اختار محتاج إيه، ولو مش متأكد اختار «مش متأكد».",
       day: "اختار اليوم اللي يناسبك.",
-      slot: "اختار الفترة اللي تناسبك.",
-      ready: "طلبك جاهز — لو واتساب مفتحش، اضغط هنا.",
-      link: "افتح واتساب"
+      slot: "اختار الفترة اللي تناسبك."
     },
     en: {
       name: "Please write your name (two letters at least).",
       service: "Pick what you need — “Not sure yet” is fine.",
       day: "Pick a day that suits you.",
-      slot: "Pick a time window.",
-      ready: "Your request is ready — if WhatsApp did not open, tap here.",
-      link: "Open WhatsApp"
+      slot: "Pick a time window."
     }
   };
 
@@ -237,36 +234,58 @@
     el.addEventListener("change", function () { clearError(el); });
   });
 
-  /* ---------------- booking -> whatsapp ---------------- */
+  /* ---------------- booking -> in-page demo confirmation ---------------- */
   function labelOf(select) {
     var opt = select.options[select.selectedIndex];
     return opt ? opt.textContent.trim() : "";
   }
 
-  function buildMessage(name, service, day, slot) {
-    if (lang === "en") {
-      return [
-        "Appointment request — Dahka Dental Studio",
-        "",
-        "Name: " + name,
-        "Needs: " + service,
-        "Preferred day: " + day,
-        "Preferred time: " + slot
-      ].join("\n");
-    }
-    return [
-      "طلب حجز — عيادة ضحكة",
-      "",
-      "الاسم: " + name,
-      "الخدمة: " + service,
-      "اليوم المناسب: " + day,
-      "الوقت المناسب: " + slot
-    ].join("\n");
+  var demoPanel = document.getElementById("demoPanel");
+  var demoSummary = document.getElementById("demoSummary");
+  var demoEdit = document.getElementById("demoEdit");
+  var sendBtn = document.getElementById("sendBtn");
+  var lastBooking = null;
+
+  var SUMMARY_LABELS = {
+    ar: { name: "الاسم", service: "الخدمة", day: "اليوم", slot: "الوقت" },
+    en: { name: "Name", service: "Needs", day: "Day", slot: "Time" }
+  };
+
+  function renderSummary() {
+    if (!demoSummary || !lastBooking) return;
+    var L = SUMMARY_LABELS[lang];
+    demoSummary.innerHTML = "";
+    ["name", "service", "day", "slot"].forEach(function (key) {
+      var row = document.createElement("div");
+      row.className = "row";
+      var dt = document.createElement("dt");
+      dt.textContent = L[key];
+      var dd = document.createElement("dd");
+      dd.textContent = lastBooking[key];
+      row.appendChild(dt);
+      row.appendChild(dd);
+      demoSummary.appendChild(row);
+    });
   }
 
-  function waUrl(text) {
-    return "https://wa.me/?text=" + encodeURIComponent(text);
+  function showPanel() {
+    if (!demoPanel) return;
+    renderSummary();
+    demoPanel.hidden = false;
+    if (sendBtn) sendBtn.hidden = true;
+    if (formNote) formNote.hidden = true;
+    if (demoPanel.scrollIntoView) demoPanel.scrollIntoView({ block: "center", behavior: "smooth" });
   }
+
+  function hidePanel() {
+    if (!demoPanel) return;
+    demoPanel.hidden = true;
+    if (sendBtn) sendBtn.hidden = false;
+    if (formNote) formNote.hidden = false;
+    if (nameInput) nameInput.focus();
+  }
+
+  if (demoEdit) demoEdit.addEventListener("click", hidePanel);
 
   if (form) {
     form.addEventListener("submit", function (e) {
@@ -283,28 +302,16 @@
       if (!ok) {
         var firstBad = form.querySelector(".field.invalid input, .field.invalid select");
         if (firstBad) firstBad.focus();
-        resetNote();
         return;
       }
 
-      var url = waUrl(buildMessage(name, labelOf(serviceSelect), labelOf(daySelect), labelOf(slotSelect)));
-
-      if (formNote) {
-        formNote.classList.add("ready");
-        formNote.innerHTML = "";
-        formNote.appendChild(document.createTextNode(MESSAGES[lang].ready + " "));
-        var a = document.createElement("a");
-        a.href = url;
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.textContent = MESSAGES[lang].link;
-        a.style.textDecoration = "underline";
-        a.style.fontWeight = "600";
-        formNote.appendChild(a);
-      }
-
-      var win = window.open(url, "_blank", "noopener");
-      if (!win) window.location.href = url;
+      lastBooking = {
+        name: name,
+        service: labelOf(serviceSelect),
+        day: labelOf(daySelect),
+        slot: labelOf(slotSelect)
+      };
+      showPanel();
     });
   }
 

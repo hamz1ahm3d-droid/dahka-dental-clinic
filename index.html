@@ -244,7 +244,7 @@
       <div class="book-copy">
         <p class="kicker" data-en="Booking">الحجز</p>
         <h2 data-en="Send a request, get a time back">ابعت طلب، وارجعلك بميعاد</h2>
-        <p class="section-sub" data-en="Write the name and what you need, pick a day and a time window, and the message goes to WhatsApp ready to send.">اكتب الاسم واللي محتاجه، واختار اليوم والفترة، والرسالة بتروح واتساب جاهزة للإرسال.</p>
+        <p class="section-sub" data-en="Write the name and what you need, pick a day and a time window, and the request goes straight to the clinic.">اكتب الاسم واللي محتاجه، واختار اليوم والفترة، والطلب بيروح للعيادة على طول.</p>
 
         <ul class="book-points">
           <li data-en="We reply during clinic hours.">بنرد في مواعيد العيادة.</li>
@@ -303,10 +303,18 @@
         </div>
 
         <button class="btn btn-primary btn-block" type="submit" id="sendBtn">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 016.4 12.8l-.3.4.6 2.3-2.4-.6-.4.2A8 8 0 1112 4zm-3.1 4.2c-.2 0-.5.1-.7.4-.3.3-.8.9-.8 1.9 0 1 .7 2 .8 2.1.1.2 1.4 2.4 3.5 3.3 1.7.7 2.1.6 2.5.6.4 0 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3l-1.4-.7c-.2-.1-.4-.1-.5.1l-.6.7c-.1.2-.3.2-.4.1-.2-.1-.9-.3-1.7-1-.6-.6-1-1.2-1.1-1.4-.1-.2 0-.3.1-.4l.3-.4c.1-.1.2-.2.2-.4 0-.1 0-.3-.1-.4l-.6-1.4c-.1-.3-.3-.3-.4-.3z"/></svg>
-          <span data-en="Send the request on WhatsApp">ابعت الطلب على واتساب</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.2"/><path d="M8 3.2v3.4M16 3.2v3.4M3.5 10h17"/><path d="M9 14.6l2 2 4-4.2"/></svg>
+          <span data-en="Send the booking request">ابعت طلب الحجز</span>
         </button>
-        <p class="form-note" id="formNote" data-en="WhatsApp opens with the message ready. You pick the chat and send it.">واتساب هيفتح والرسالة جاهزة — تختار المحادثة وتبعتها.</p>
+        <p class="form-note" id="formNote" data-en="This is a demo — the button shows you what happens on the real site.">ده نموذج للعرض — الزرار بيوريك اللي بيحصل في الموقع الحقيقي.</p>
+
+        <div class="demo-panel" id="demoPanel" role="status" aria-live="polite" hidden>
+          <span class="demo-badge" data-en="Demo">نموذج للعرض</span>
+          <h3 class="demo-title" data-en="Nothing is sent from this page">الطلب مش بيتبعت من هنا</h3>
+          <p class="demo-body" data-en="This is a demo, so no message reaches the clinic. On the real site the same request goes straight to the clinic's WhatsApp, and we confirm your time.">ده نموذج للعرض، فمفيش رسالة بتوصل للعيادة. في الموقع الحقيقي نفس الطلب بيروح على واتساب العيادة على طول، وإحنا بنأكدلك الميعاد.</p>
+          <dl class="demo-summary" id="demoSummary"></dl>
+          <button type="button" class="demo-edit" id="demoEdit" data-en="Edit the request">عدّل الطلب</button>
+        </div>
       </form>
     </div>
   </section>

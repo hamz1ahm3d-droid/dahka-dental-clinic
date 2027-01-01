@@ -22,9 +22,13 @@ After the domain is known
   Make it absolute (https://<domain>/assets/img/og.jpg) so link previews work.
 
 Notes for whoever edits it
-  - No phone numbers anywhere on purpose. The booking button opens
-    https://wa.me/?text=... with no target, so WhatsApp shows its share sheet
-    and the visitor picks the chat. Do not add a number to the page.
+  - No phone numbers anywhere on purpose, and the demo is not wired to any
+    messaging service: no wa.me link, no tel: link, nothing that leaves the page.
+  - Submitting the booking form shows an in-page panel that says it is a demo and
+    that on the real site the request goes straight to the clinic's WhatsApp.
+    Nothing is sent. Keep it that way for demo copies; on a real clinic's site
+    you would replace showPanel() in assets/js/app.js with the client's own
+    booking endpoint.
   - The team section uses drawn placeholders and role titles, never names or photos.
   - Prices and the address are demo content; keep the "نموذج للعرض" line in the footer.
   - The Arabic/English switch is driven by data-en attributes in index.html
