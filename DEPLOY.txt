@@ -1,0 +1,31 @@
+ضحكة — dental clinic booking demo
+=================================
+
+What this is
+  A static one-page site. No build step, no framework, no dependencies.
+  Everything is relative to this folder; index.html is the entry point.
+
+Deploying
+  Upload this folder as-is (Cloudflare Pages / any static host).
+  Build command: none. Build output directory: / (the folder root).
+
+Files
+  index.html
+  assets/css/styles.css
+  assets/js/app.js
+  assets/fonts/*.woff2        Almarai (headings) + IBM Plex Sans Arabic (body), OFL
+  assets/img/favicon.svg
+  assets/img/og.jpg           1200x630 social card
+
+After the domain is known
+  index.html has <meta property="og:image" content="assets/img/og.jpg">.
+  Make it absolute (https://<domain>/assets/img/og.jpg) so link previews work.
+
+Notes for whoever edits it
+  - No phone numbers anywhere on purpose. The booking button opens
+    https://wa.me/?text=... with no target, so WhatsApp shows its share sheet
+    and the visitor picks the chat. Do not add a number to the page.
+  - The team section uses drawn placeholders and role titles, never names or photos.
+  - Prices and the address are demo content; keep the "نموذج للعرض" line in the footer.
+  - The Arabic/English switch is driven by data-en attributes in index.html
+    (and data-en-placeholder for inputs). Add both when adding copy.
